@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOODCARE - Dhurimi i gjakut</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#ballina"><span>♥</span> BLOODCARE</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Hap menyne">☰</button>
+    <nav id="navMenu">
+      <a href="#ballina">Ballina</a>
+      <a href="#rreth">Rreth nesh</a>
+      <a href="#grupet">Grupet e gjakut</a>
+      <a href="#dhuruesit">Dhuruesit</a>
+      <a href="#aksionet">Aksionet</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="ballina">
+      <div class="hero-content">
+        <p class="eyebrow">DHURO GJAK • SHPETO JETE</p>
+        <h1>Nje dhurim i vogel,<br><span>nje jete e shpetuar.</span></h1>
+        <p>Informohu per dhurimin e gjakut, njihu me grupet e gjakut dhe zbulo aksionet e dhurimit.</p>
+        <a class="btn" href="#dhuruesit">Regjistrohu si dhurues</a>
+      </div>
+      <div class="hero-symbol" aria-hidden="true">♥</div>
+    </section>
+
+    <section class="stats" aria-label="Statistikat">
+      <article class="stat-card"><strong id="totalDonors">0</strong><span>Dhurues te regjistruar</span></article>
+      <article class="stat-card"><strong id="totalActions">0</strong><span>Aksione te publikuara</span></article>
+      <article class="stat-card"><strong>8</strong><span>Grupe te gjakut</span></article>
+    </section>
+
+    <section class="section" id="rreth">
+      <div class="section-heading">
+        <p class="eyebrow">PSE KA RENDESI?</p>
+        <h2>Rreth dhurimit te gjakut</h2>
+      </div>
+      <p class="intro">Dhurimi i gjakut eshte nje veprim vullnetar qe ndihmon pacientet gjate operacioneve, trajtimeve dhe situatave emergjente. BLOODCARE eshte nje projekt edukues qe synon te informoje dhe te lehtesoje organizimin e dhuruesve dhe aksioneve.</p>
+      <div class="info-grid">
+        <article class="info-card"><span class="card-icon">♥</span><h3>Ndihmo te tjeret</h3><p>Nje dhurim mund te jete shume i rendesishem per nje pacient qe ka nevoje per gjak.</p></article>
+        <article class="info-card"><span class="card-icon">＋</span><h3>Informohu</h3><p>Meso me shume per grupet e gjakut dhe rendesine e dhurimit te sigurt.</p></article>
+        <article class="info-card"><span class="card-icon">♧</span><h3>Merr pjese</h3><p>Shiko aksionet informuese dhe organizimet e paraqitura ne aplikacion.</p></article>
+      </div>
+      <p class="notice">Shenim: Ky aplikacion eshte demonstrim shkollor. Per dhurimin real te gjakut, pershtatshmerine dhe keshillat mjekesore kontakto institucionet shendetesore.</p>
+    </section>
+
+    <section class="section soft" id="grupet">
+      <div class="section-heading">
+        <p class="eyebrow">INFORMACION</p>
+        <h2>Grupet e gjakut</h2>
+        <p class="intro">Ekzistojne tete grupe te zakonshme te gjakut ne sistemin ABO dhe Rh.</p>
+      </div>
+      <div class="blood-grid">
+        <article class="blood-card"><b>A+</b><span>Grupi A pozitiv</span></article>
+        <article class="blood-card"><b>A−</b><span>Grupi A negativ</span></article>
+        <article class="blood-card"><b>B+</b><span>Grupi B pozitiv</span></article>
+        <article class="blood-card"><b>B−</b><span>Grupi B negativ</span></article>
+        <article class="blood-card"><b>AB+</b><span>Grupi AB pozitiv</span></article>
+        <article class="blood-card"><b>AB−</b><span>Grupi AB negativ</span></article>
+        <article class="blood-card"><b>O+</b><span>Grupi O pozitiv</span></article>
+        <article class="blood-card"><b>O−</b><span>Grupi O negativ</span></article>
+      </div>
+      <p class="notice">Perputhshmeria e gjakut eshte çeshtje mjekesore dhe kontrollohet nga profesionistet para transfuzionit.</p>
+    </section>
+
+    <section class="section" id="dhuruesit">
+      <div class="section-heading">
+        <p class="eyebrow">BASHKOHU</p>
+        <h2>Regjistri demonstrues i dhuruesve</h2>
+        <p class="intro">Shto te dhena fiktive per te demonstruar funksionet e aplikacionit. Mos vendos te dhena personale reale.</p>
+      </div>
+      <form id="donorForm" class="form-card">
+        <input type="hidden" id="donorId">
+        <div class="form-grid">
+          <label>Emri dhe mbiemri<input id="donorName" type="text" maxlength="60" required placeholder="p.sh. Arben Krasniqi"></label>
+          <label>Grupi i gjakut
+            <select id="donorBlood" required>
+              <option value="">Zgjedh grupin</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+          <label>Qyteti<input id="donorCity" type="text" maxlength="50" required placeholder="p.sh. Prishtine"></label>
+          <label>Data e regjistrimit<input id="donorDate" type="date" required></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit" id="saveDonor">Shto dhuruesin</button>
+          <button class="btn btn-light" type="button" id="cancelEdit" hidden>Anulo ndryshimin</button>
+          <span id="formMessage" class="form-message" role="status"></span>
+        </div>
+      </form>
+      <div class="toolbar">
+        <input id="searchDonors" type="search" placeholder="Kerko sipas emrit ose qytetit..." aria-label="Kerko dhurues">
+        <select id="filterBlood" aria-label="Filtro sipas grupit te gjakut">
+          <option value="">Te gjitha grupet</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Emri</th><th>Grupi</th><th>Qyteti</th><th>Data</th><th>Veprimet</th></tr></thead>
+          <tbody id="donorTable"><tr><td colspan="5" class="empty">Ende nuk ka dhurues te regjistruar.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section soft" id="aksionet">
+      <div class="section-heading">
+        <p class="eyebrow">AKTIVITETE</p>
+        <h2>Aksionet e dhurimit</h2>
+        <p class="intro">Shembuj demonstrues te aksioneve. Datat dhe lokacionet duhet te verifikohen nga organizatoret para pjesemarrjes.</p>
+      </div>
+      <div id="actionList" class="action-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="#ballina"><span>♥</span> BLOODCARE</a>
+    <p>Projekt shkollor per informimin mbi dhurimin e gjakut.</p>
+    <small>© 2026 BLOODCARE · Projekt edukues</small>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

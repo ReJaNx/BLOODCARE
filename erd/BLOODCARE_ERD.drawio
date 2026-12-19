@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-19T20:30:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="bloodcare-final-erd" name="BLOODCARE ERD">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F7FB;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1400" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="BLOODCARE | DIAGRAMI ERD" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#12304A;" vertex="1" parent="1">
+          <mxGeometry x="80" y="35" width="1240" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Modeli relacional i databazes - sipas schema.sql" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#587186;" vertex="1" parent="1">
+          <mxGeometry x="80" y="90" width="1240" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="groups" value="&lt;b&gt;GRUPET_GJAKUT&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br&gt;kodi : VARCHAR(3) UNIQUE NOT NULL" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=14;spacingRight=12;spacingBottom=12;strokeWidth=2;strokeColor=#287C9E;fillColor=#FFFFFF;fontColor=#183247;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="100" y="190" width="340" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="donors" value="&lt;b&gt;DHURUESIT&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br&gt;emri : VARCHAR(60) NOT NULL&lt;br&gt;qyteti : VARCHAR(50) NOT NULL&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; grupi_id : INT NOT NULL&lt;br&gt;data_regjistrimit : DATE NOT NULL" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=14;spacingRight=12;spacingBottom=12;strokeWidth=2;strokeColor=#287C9E;fillColor=#FFFFFF;fontColor=#183247;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="390" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="campaigns" value="&lt;b&gt;AKSIONET&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br&gt;titulli : VARCHAR(100) NOT NULL&lt;br&gt;lokacioni : VARCHAR(100) NOT NULL&lt;br&gt;data_aksionit : DATE NOT NULL&lt;br&gt;pershkrimi : VARCHAR(255)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=14;spacingRight=12;spacingBottom=12;strokeWidth=2;strokeColor=#287C9E;fillColor=#FFFFFF;fontColor=#183247;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="100" y="535" width="340" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="joins" value="&lt;b&gt;PJESËMARRJET&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; dhurues_id : INT NOT NULL&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; aksion_id : INT NOT NULL&lt;br&gt;statusi : VARCHAR(20) NOT NULL&lt;br&gt;&lt;b&gt;UNIQUE&lt;/b&gt; (dhurues_id, aksion_id)&lt;br&gt;&lt;b&gt;CHECK&lt;/b&gt; statusi ne 3 vlera" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=14;spacingRight=12;spacingBottom=12;strokeWidth=2;strokeColor=#287C9E;fillColor=#FFFFFF;fontColor=#183247;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="560" y="510" width="390" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#287C9E;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=13;fontStyle=1;fontColor=#17445C;labelBackgroundColor=#F3F7FB;" edge="1" parent="1" source="groups" target="donors">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#287C9E;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=13;fontStyle=1;fontColor=#17445C;labelBackgroundColor=#F3F7FB;" edge="1" parent="1" source="donors" target="joins">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#287C9E;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=13;fontStyle=1;fontColor=#17445C;labelBackgroundColor=#F3F7FB;" edge="1" parent="1" source="campaigns" target="joins">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="info" value="&lt;b&gt;SHENJAT&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; - Celesi primar&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; - Celesi i huaj&lt;br&gt;&lt;b&gt;UNIQUE&lt;/b&gt; - kombinim unik&lt;br&gt;&lt;b&gt;CHECK&lt;/b&gt; - kufizim i vlerave" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;strokeColor=#B8CBD8;fillColor=#EAF3F8;fontColor=#24465B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="190" width="300" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="nm" value="&lt;b&gt;LIDHJA N : M&lt;/b&gt;&lt;hr&gt;DHURUESIT dhe AKSIONET lidhen shume-me-shume permes tabeles PJESËMARRJET." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;strokeColor=#D8A64B;fillColor=#FFF7E8;fontColor=#60451B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="440" width="300" height="170" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
